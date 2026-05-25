@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>岛岛的叨叨 · 心灵岛屿</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --island-deep: #1a1a2e;
+            --island-mid: #16213e;
+            --island-light: #0f3460;
+            --accent-blue: #A8C7D9;
+            --sand-color: #F2E8D8;
+            --text-white: #ffffff;
+            --text-light: #e0e0e0;
+            --glow-color: rgba(168, 199, 217, 0.4);
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: var(--island-deep);
+            color: var(--text-white);
+            line-height: 1.75;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 600;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 999;
+            background: rgba(26, 26, 46, 0.85);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.2);
+        }
+
+        .nav-logo {
+            font-size: 1.3rem;
+            color: var(--text-white);
+            text-decoration: none;
+            font-weight: 500;
+            text-shadow: 0 0 8px var(--glow-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            position: relative;
+        }
+
+        .nav-links a::after{
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-blue);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-blue);
+        }
+        .nav-links a:hover::after{
+            width: 100%;
+        }
+
+        .login-btn {
+            padding: 0.5rem 1.5rem;
+            border: 1px solid var(--accent-blue);
+            border-radius: 20px;
+            color: var(--accent-blue);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            box-shadow: 0 0 6px transparent;
+        }
+
+        .login-btn:hover {
+            background-color: var(--accent-blue);
+            color: var(--island-deep);
+            box-shadow: 0 0 12px var(--glow-color);
+        }
+
+        .hero {
+            height: 100vh;
+            width: 100%;
+            background: linear-gradient(180deg, #4a3f8c 0%, #2d2463 50%, var(--island-deep) 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+        }
+
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.1); }
+        }
+
+        .hero-illustration {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/cartographer.png');
+            opacity: 0.05;
+            animation: slowMove 25s ease-in-out infinite alternate;
+        }
+        @keyframes slowMove{
+            0%{transform: translateY(0);}
+            100%{transform: translateY(-15px);}
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+            animation: fadeUp 1.2s ease-out;
+        }
+        @keyframes fadeUp{
+            0%{opacity:0;transform: translateY(30px);}
+            100%{opacity:1;transform: translateY(0);}
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            line-height: 1.3;
+            margin-bottom: 1.5rem;
+            color: var(--text-white);
+            text-shadow: 0 0 15px var(--glow-color);
+        }
+
+        .hero .slogan {
+            font-size: 1.1rem;
+            color: var(--accent-blue);
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+        }
+
+        .hero .welcome-text {
+            font-size: 1.05rem;
+            color: var(--text-light);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .btn {
+            padding: 0.9rem 2.2rem;
+            background-color: transparent;
+            border: 1px solid var(--accent-blue);
+            color: var(--accent-blue);
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Noto Sans SC', sans-serif;
+            font-weight: 500;
+            margin: 0 0.5rem 0.8rem;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-blue);
+            color: var(--island-deep);
+            transform: translateY(-3px);
+            box-shadow: 0 0 15px var(--glow-color);
+        }
+
+        .section {
+            padding: 6rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .section-header {
+            margin-bottom: 4rem;
+        }
+
+        .section-title-tag {
+            color: var(--accent-blue);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.8rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--text-white);
+        }
+
+        .section-desc {
+            font-size: 1.05rem;
+            color: var(--text-light);
+            max-width: 600px;
+            line-height: 1.8;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(168, 199, 217, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(168, 199, 217, 0.35);
+            background: rgba(255, 255, 255, 0.07);
+            box-shadow: 0 8px 25px rgba(168, 199, 217, 0.12);
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 1.5rem;
+            color: var(--accent-blue);
+            font-size: 2rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-white);
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .deep-section {
+            background: linear-gradient(180deg, var(--island-deep) 0%, #2d2463 50%, #4a3f8c 100%);
+            position: relative;
+            overflow: hidden;
+            padding: 6rem 5%;
+        }
+
+        .deep-section-content {
+            max-width: 600px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .message-box, .tree-hole-box, .light-box {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(168, 199, 217, 0.1);
+            margin-bottom: 2rem;
+            transition: 0.3s ease;
+        }
+        .message-box:hover,.tree-hole-box:hover,.light-box:hover{
+            border-color: rgba(168, 199, 217, 0.25);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        textarea {
+            width: 100%;
+            padding: 1.2rem;
+            border: 1px solid rgba(168, 199, 217, 0.2);
+            border-radius: 15px;
+            font-size: 1rem;
+            font-family: 'Noto Sans SC', sans-serif;
+            resize: vertical;
+            min-height: 120px;
+            margin-bottom: 1.2rem;
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-white);
+            transition: border 0.3s ease;
+        }
+        textarea:focus{
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 8px var(--glow-color);
+        }
+
+        textarea::placeholder {
+            color: var(--text-light);
+            opacity: 0.7;
+        }
+
+        .messages-wall {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .message-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(168, 199, 217, 0.1);
+            transition: 0.3s ease;
+        }
+        .message-card:hover{
+            transform: scale(1.02);
+            border-color: rgba(168, 199, 217, 0.2);
+        }
+
+        .message-card p {
+            color: var(--text-white);
+            line-height: 1.7;
+            margin-bottom: 0.5rem;
+        }
+
+        .message-card .time {
+            font-size: 0.8rem;
+            color: var(--accent-blue);
+            text-align: right;
+        }
+
+        .quote-box {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(168, 199, 217, 0.1);
+            text-align: center;
+            transition: 0.3s ease;
+        }
+        .quote-box:hover{
+            border-color: rgba(168, 199, 217, 0.25);
+        }
+
+        .quote-text {
+            font-size: 1.5rem;
+            font-family: 'Noto Serif SC', serif;
+            line-height: 2;
+            margin-bottom: 2rem;
+            color: var(--text-white);
+            transition: opacity 0.3s ease;
+            text-shadow: 0 0 6px var(--glow-color);
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 5%;
+            background: var(--island-deep);
+            border-top: 1px solid rgba(168, 199, 217, 0.1);
+            color: var(--text-light);
+        }
+
+        .island-rules {
+            max-width: 700px;
+            margin: 0 auto 2rem auto;
+            line-height: 2;
+        }
+
+        .bubble {
+            position: absolute;
+            font-size: 0.9rem;
+            color: var(--accent-blue);
+            pointer-events: none;
+            animation: floatUp 2s forwards;
+            z-index: 99;
+            font-weight: 500;
+        }
+
+        @keyframes floatUp {
+            0% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-50px); }
+        }
+
+        .star-follow {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--accent-blue);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            box-shadow: 0 0 4px var(--accent-blue);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .section {
+                padding: 4rem 5%;
+            }
+            .quote-box, .message-box, .tree-hole-box {
+                padding: 2rem;
+            }
+            .quote-text {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="#" class="nav-logo">🏝️ 岛岛的叨叨</a>
+        <div class="nav-links">
+            <a href="#home">岛屿入口</a>
+            <a href="#articles">岛主小屋</a>
+            <a href="#message">海边邮筒</a>
+            <a href="#hole">隐秘树洞</a>
+            <a href="#quotes">沙滩贝壳</a>
+            <a href="#light">深夜灯塔</a>
+        </div>
+        <a href="#" class="login-btn">登岛</a>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="stars" id="stars"></div>
+        <div class="hero-illustration"></div>
+        <div class="hero-content">
+            <h1>可以是木讷的树，也可以是自由的风</h1>
+            <p class="slogan">欢迎来到心灵岛屿，我是岛主</p>
+            <p class="welcome-text">
+                这里没有KPI，没有必须要做的事，没有需要伪装的人设。<br>
+                你可以在这里慢慢走，随便看，累了就歇一歇，把心事轻轻放下。<br>
+                岛屿永远为你留着一盏灯。
+            </p>
+            <button class="btn" onclick="scrollToSection('articles')">登岛逛逛</button>
+        </div>
+    </section>
+
+    <section class="section" id="articles">
+        <div class="section-header">
+            <p class="section-title-tag">🏡 岛主的信</p>
+            <h2 class="section-title">写给世界，也写给你的话</h2>
+            <p class="section-desc">
+                每一篇文字，都是我在岛上的碎碎念，希望能给你带来片刻的共鸣。
+            </p>
+        </div>
+        <div class="cards-grid">
+            <div class="feature-card">
+                <div class="card-icon">✍️</div>
+                <h3>为什么生活明明在变好，你却总想亲手毁掉它？</h3>
+                <p>我们总在追逐「变好」的目标，却在靠近的那一刻，忍不住想把一切推倒重来。其实，你不用逼自己做完美的大人，偶尔失控，也没关系。</p>
+            </div>
+            <div class="feature-card">
+                <div class="card-icon">🌙</div>
+                <h3>允许一切发生，然后做一个勇敢的人</h3>
+                <p>生活不会永远一帆风顺，接纳所有的情绪，允许自己有低谷，才能在风来的时候，飞得更高。</p>
+            </div>
+            <div class="feature-card">
+                <div class="card-icon">🌿</div>
+                <h3>慢一点也没关系，你已经很努力了</h3>
+                <p>不用和别人比速度，每个人都有自己的节奏。你走的每一步，都算数，都值得被肯定。</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="deep-section" id="message">
+        <div class="deep-section-content">
+            <p class="section-title-tag">📮 海边邮筒</p>
+            <h2 class="section-title">把心事轻轻投递，岛屿会好好接住</h2>
+            <p class="section-desc" style="margin-bottom: 2rem;">
+                如果你有想说的话、没说出口的故事、或是小小的感悟，都可以写下来投进邮筒。我会一一查收，也会给你写回信。
+            </p>
+        </div>
+        <div class="message-box">
+            <textarea id="msgInput" placeholder="写下你想说的话，把它投进海边的邮筒吧..."></textarea>
+            <button class="btn" onclick="sendMsg()">投寄信件</button>
+        </div>
+        <div class="messages-wall" id="msgWall"></div>
+    </section>
+
+    <section class="section" id="hole">
+        <div class="section-header">
+            <p class="section-title-tag">🌳 隐秘树洞</p>
+            <h2 class="section-title">只属于你的私密角落</h2>
+            <p class="section-desc">
+                把不愿示人的心绪悉数存放，树洞会默默替你珍藏所有心事。
+            </p>
+        </div>
+        <div class="tree-hole-box">
+            <textarea id="holeText" placeholder="独自倾诉心事，这里无人窥探你的情绪..."></textarea>
+            <button class="btn" onclick="saveHole()">封存心事</button>
+            <button class="btn" onclick="clearHole()">清空树洞</button>
+        </div>
+    </section>
+
+    <section class="deep-section" id="quotes">
+        <div class="section-header" style="text-align: center;">
+            <p class="section-title-tag">🐚 沙滩贝壳</p>
+            <h2 class="section-title">岛上散落的温柔句子</h2>
+            <p class="section-desc" style="margin: 0 auto 3rem auto; text-align: center;">
+                捡起来，看看今天哪一句话，刚好戳中了你。
+            </p>
+        </div>
+        <div class="quote-box">
+            <p class="quote-text" id="random-quote">可以是木讷的树，也可以是自由的风。</p>
+            <button class="btn" onclick="changeQuote()">捡起下一个贝壳</button>
+        </div>
+    </section>
+
+    <section class="section" id="light">
+        <div class="section-header" style="text-align: center;">
+            <p class="section-title-tag">🌙 深夜灯塔</p>
+            <h2 class="section-title">长夜漫漫，我为你留灯</h2>
+            <p class="section-desc" style="margin: 0 auto 3rem auto; text-align: center;">
+                如果你在深夜里感到孤单，别害怕。我为你点亮了灯塔，陪你度过这个安静的夜晚。
+            </p>
+        </div>
+        <div class="message-box" style="text-align: center;">
+            <p style="font-size:1.2rem;margin-bottom:2rem;">
+                今日奔波已然落幕，不必追赶世间脚步<br>
+                允许自己短暂停歇，好好拥抱疲惫的自己
+            </p>
+            <p style="line-height:2;font-size:1.05rem;margin-bottom:2rem;">
+                夜色温柔，岛屿安稳<br>
+                愿你卸下烦恼，一夜安然入梦
+            </p>
+            <button class="btn" onclick="toggleSound()">🌊 纯海浪音效</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="island-rules">
+            <p>🌿 岛屿公约 🌿</p>
+            <p>1. 这里允许所有情绪，开心、难过、迷茫、放空，都被接纳</p>
+            <p>2. 不用强迫自己「必须好起来」，慢一点也没关系</p>
+            <p>3. 尊重每一个人的故事，不评判，不指责</p>
+            <p>4. 累了就来，随时可以走，岛屿永远等你回来</p>
+        </div>
+        <p>岛岛的叨叨 · 心灵岛屿 | 我是岛主，永远在这里等你</p>
+    </footer>
+
+    <script>
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 200; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = Math.random() * 3 + 1 + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+        createStars();
+
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        const quotes = [
+            "可以是木讷的树，也可以是自由的风。",
+            "不用逼自己成为厉害的大人，做自己就好。",
+            "生活是慢慢变好的，你也是。",
+            "允许一切发生，然后做一个勇敢的人。",
+            "你的情绪没有错，不用为它道歉。",
+            "就算生活偶尔失控，你也可以慢慢来。",
+            "你已经很努力了，真的辛苦了。",
+            "岛屿会接住你所有的不安。",
+            "风会来，花会开，你想要的都会来。",
+            "今天不开心也没关系，明天我还在。"
+        ];
+
+        function changeQuote() {
+            const el = document.getElementById('random-quote');
+            el.style.opacity = 0;
+            setTimeout(() => {
+                el.textContent = quotes[Math.floor(Math.random() * quotes.length)];
+                el.style.opacity = 1;
+            }, 300);
+        }
+
+        function saveHole() {
+            localStorage.setItem('islandHole', document.getElementById('holeText').value);
+            alert('心事已妥善封存于树洞之中✨');
+        }
+
+        function clearHole() {
+            document.getElementById('holeText').value = '';
+            localStorage.removeItem('islandHole');
+            alert('树洞已清空，愿你轻装前行🌿');
+        }
+
+        window.onload = function () {
+            let old = localStorage.getItem('islandHole');
+            if (old) document.getElementById('holeText').value = old;
+            loadMessages();
+        };
+
+        function sendMsg() {
+            let input = document.getElementById('msgInput');
+            let val = input.value.trim();
+            if (!val) return alert('请写下你的心情再投递哦');
+            let date = new Date().toLocaleDateString();
+            let msg = { text: val, time: date };
+            let list = JSON.parse(localStorage.getItem('islandMsg') || '[]');
+            list.unshift(msg);
+            localStorage.setItem('islandMsg', JSON.stringify(list));
+            input.value = '';
+            loadMessages();
+            alert('信件已成功投递至海边邮筒🌊');
+        }
+
+        function loadMessages() {
+            let list = JSON.parse(localStorage.getItem('islandMsg') || '[]');
+            let html = '';
+            list.forEach(item => {
+                html += `<div class="message-card"><p>${item.text}</p><p class="time">${item.time}</p></div>`;
+            });
+            document.getElementById('msgWall').innerHTML = html;
+        }
+
+        // 多首海浪纯音乐资源
+        const musicList = [
+            {name:"钢琴海浪",url:"https://orangefreesounds.com/wp-content/uploads/2025/11/relaxing-ocean-waves-with-music.mp3"},
+            {name:"空灵海潮",url:"https://orangefreesounds.com/wp-content/uploads/2024/06/soft-ocean-waves-relaxing-music.mp3"},
+            {name:"晚风海岸",url:"https://orangefreesounds.com/wp-content/uploads/2024/05/calm-sea-waves-meditation-music.mp3"}
+        ];
+        let bgMusic = null;
+        let waveAudio = null;
+        let currentMusicIndex = 0;
+
+        // 切换并播放海浪音乐
+        function switchSeaMusic(index){
+            if(bgMusic){
+                bgMusic.pause();
+            }
+            currentMusicIndex = index;
+            bgMusic = new Audio(musicList[index].url);
+            bgMusic.loop = true;
+            bgMusic.volume = 0.25;
+            bgMusic.play();
+            alert(`已切换播放：${musicList[index].name}`);
+        }
+
+        // 关闭背景音乐
+        function closeBgMusic(){
+            if(bgMusic){
+                bgMusic.pause();
+                alert('海浪背景音乐已关闭');
+            }
+        }
+
+        // 独立纯海浪音效
+        function toggleSound() {
+            if (!waveAudio) {
+                waveAudio = new Audio('https://www.soundjay.com/waves/sounds/ocean-waves-03.mp3');
+                waveAudio.loop = true;
+                waveAudio.volume = 0.3;
+            }
+            if (waveAudio.paused) {
+                waveAudio.play();
+                alert('🌊 纯海浪声已开启');
+            } else {
+                waveAudio.pause();
+                alert('纯海浪声已关闭');
+            }
+        }
+
+        // 动态生成音乐切换按钮组
+        const btnGroup = `
+            <div style="margin-top:1.2rem">
+                <button class="btn" onclick="switchSeaMusic(0)">🎹 钢琴海浪</button>
+                <button class="btn" onclick="switchSeaMusic(1)">🌫️ 空灵海潮</button>
+                <button class="btn" onclick="switchSeaMusic(2)">🌬️ 晚风海岸</button>
+                <button class="btn" onclick="closeBgMusic">🔇 关闭音乐</button>
+            </div>
+        `;
+        document.querySelector('#light .message-box').innerHTML += btnGroup;
+
+        const words = ["慢慢来", "你很好", "没关系", "我在", "休息一下", "会好的", "安"];
+        document.addEventListener('click', e => {
+            let bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            bubble.textContent = words[Math.floor(Math.random() * words.length)];
+            bubble.style.left = e.pageX + 'px';
+            bubble.style.top = e.pageY + 'px';
+            document.body.appendChild(bubble);
+            setTimeout(() => bubble.remove(), 2000);
+        });
+
+        document.addEventListener('mousemove', e => {
+            let star = document.createElement('div');
+            star.className = 'star-follow';
+            star.style.left = e.pageX + 'px';
+            star.style.top = e.pageY + 'px';
+            document.body.appendChild(star);
+            setTimeout(() => star.remove(), 800);
+        });
+
+        window.addEventListener('beforeunload', e => {
+            e.returnValue = '真的要离开岛屿了吗？我会一直在这里等你回来🌙';
+        });
+    </script>
+</body>
+</html>
